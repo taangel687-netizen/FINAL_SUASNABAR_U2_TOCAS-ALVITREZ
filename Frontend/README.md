@@ -4,7 +4,7 @@ Trabaja conmigo en el **frontend** de la evaluación final de Desarrollo de Apli
 
 ## Repositorio y rama
 
-- Repositorio compartido: https://github.com/taangel687-netizen/FINAL_SUASNABAR_U2_TOCAS
+- Repositorio compartido: https://github.com/taangel687-netizen/FINAL_SUASNABAR_U2_TOCAS-ALVITREZ
 - Mi rama: `alvitrez/frontend`. La rama de Angel: `tocas/backend`. Integramos en `main` cuando probemos ambos proyectos.
 - Abre tu clon local, revisa `git status` y las ramas. Tras recibir acceso y cuando Angel publique las ramas, clona el repo o actualízalo con `git fetch origin`, y cambia a `alvitrez/frontend` con `git switch alvitrez/frontend`. Si trabajas antes de que publiquen las ramas, usa el contrato de esta guía y conserva tu trabajo en esa rama local.
 - Crea el proyecto React en `Frontend/` con Vite. Ya hay un README de arranque en esa carpeta. Para inicializar, crea los archivos de React y Vite junto al README. Incluye el archivo `package-lock.json`. Mantén tus cambios dentro de `Frontend/`. Coordina conmigo antes de cambiar el contrato de la API.

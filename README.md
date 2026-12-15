@@ -29,6 +29,16 @@ SOURCE Backend/base-de-datos.sql;
 
 El [script SQL](Backend/base-de-datos.sql) crea la base `registro_estudiantes` y las tablas `estudiantes` y `usuarios`. Puedes ejecutarlo de nuevo sin borrar datos. Si usas esta instalación, configura `DB_URL` con el puerto de tu servidor y `DB_USER` y `MYSQL_PASSWORD` con una cuenta que tenga permisos sobre la base.
 
+### Datos de ejemplo opcionales
+
+Si deseas probar la tabla en vivo con tres estudiantes ficticios, ejecuta lo siguiente en el cliente MySQL desde la raíz, después de crear las tablas:
+
+```sql
+SOURCE Backend/seed-demo.sql;
+```
+
+El seed se carga solo cuando lo ejecutas. Si un código o DNI ya existe, conserva el registro. Para ingresar, crea tu cuenta desde React.
+
 ## Ejecutar Frontend
 
 Requiere Node.js y npm. El proyecto React + Vite está implementado en `Frontend/` (rama `alvitrez/frontend`) con registro e inicio de sesión JWT, persistencia de sesión en `localStorage`, CRUD completo de estudiantes con confirmación de eliminación, validaciones y diseño responsive. Abre otra terminal desde la raíz:
