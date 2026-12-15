@@ -20,7 +20,7 @@ API en `http://localhost:8080`, MySQL en `127.0.0.1:3307`. El volumen `datos_mys
 
 ## Ejecutar Frontend
 
-Cuando el proyecto React esté implementado, abre otra terminal desde la raíz:
+Requiere Node.js y npm. El proyecto React + Vite está implementado en `Frontend/` (rama `alvitrez/frontend`) con registro e inicio de sesión JWT, persistencia de sesión en `localStorage`, CRUD completo de estudiantes con confirmación de eliminación, validaciones y diseño responsive. Abre otra terminal desde la raíz:
 
 ```powershell
 Set-Location Frontend
@@ -28,7 +28,14 @@ npm ci
 npm run dev
 ```
 
-Abre `http://localhost:5173`. Si cambian el origen de Vite, ajusten `FRONTEND_ORIGIN` en el backend. Si cambian la URL de la API, ajusten `VITE_API_URL` en el frontend.
+Abre `http://localhost:5173`. El entorno de desarrollo viene preconfigurado en `Frontend/.env.development` (plantilla en `Frontend/.env.example`) con `VITE_API_URL=http://localhost:8080`. Si cambian el origen de Vite, ajusten `FRONTEND_ORIGIN` en el backend; si cambian la URL de la API, ajusten `VITE_API_URL` en el frontend.
+
+Comandos adicionales del frontend:
+
+```powershell
+npm run build   # Genera la compilación de producción en Frontend/dist
+npm test        # Ejecuta las pruebas automatizadas con Vitest
+```
 
 ## Integrar la entrega
 
