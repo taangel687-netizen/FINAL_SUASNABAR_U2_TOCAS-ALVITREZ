@@ -31,7 +31,7 @@ La prueba crea una cuenta temporal en la base de desarrollo, registra un estudia
 
 ## Ejecutar Frontend
 
-Cuando el proyecto React esté implementado, abre otra terminal desde la raíz:
+Con el backend en ejecución, abre otra terminal desde la raíz:
 
 ```powershell
 Set-Location Frontend
@@ -40,6 +40,8 @@ npm run dev
 ```
 
 Abre `http://localhost:5173`. Si cambian el origen de Vite, ajusten `FRONTEND_ORIGIN` en el backend. Si cambian la URL de la API, ajusten `VITE_API_URL` en el frontend.
+
+Desde la carpeta Frontend, ejecuta npm test para las pruebas y npm run build para generar la versión de producción.
 
 ## Integrar la entrega
 
