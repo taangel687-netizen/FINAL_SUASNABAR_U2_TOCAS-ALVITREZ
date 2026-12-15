@@ -9,14 +9,25 @@ Evaluación final de Desarrollo de Aplicaciones Web, IX semestre.
 
 ## Ejecutar Backend
 
-Requiere JDK 21, Maven y Docker Compose. Desde la raíz:
+Requiere JDK 21 y Docker Compose. El Maven Wrapper prepara la versión de Maven del proyecto. Desde la raíz:
 
 ```powershell
 docker compose up -d --wait mysql
-mvn -f Backend/pom.xml spring-boot:run
+Set-Location Backend
+.\mvnw.cmd spring-boot:run
 ```
 
 API en `http://localhost:8080`, MySQL en `127.0.0.1:3307`. El volumen `datos_mysql` conserva los datos. Puedes usar un MySQL existente creando la base `registro_estudiantes` y configurando `DB_URL`, `DB_USER` y `MYSQL_PASSWORD`. Para el entorno local, el backend genera una clave JWT nueva al arrancar si no defines `JWT_SECRET`. Para conservar sesiones entre reinicios, usa una clave aleatoria de 32 bytes o más codificada en Base64.
+
+### Crear la base y las tablas manualmente
+
+Si ya tienes MySQL 8.4, abre el cliente `mysql -u root -p` desde la raíz del repositorio y ejecuta:
+
+```sql
+SOURCE Backend/base-de-datos.sql;
+```
+
+El [script SQL](Backend/base-de-datos.sql) crea la base `registro_estudiantes` y las tablas `estudiantes` y `usuarios`. Puedes ejecutarlo de nuevo sin borrar datos. Si usas esta instalación, configura `DB_URL` con el puerto de tu servidor y `DB_USER` y `MYSQL_PASSWORD` con una cuenta que tenga permisos sobre la base.
 
 ## Ejecutar Frontend
 
@@ -37,11 +48,15 @@ npm run build   # Genera la compilación de producción en Frontend/dist
 npm test        # Ejecuta las pruebas automatizadas con Vitest
 ```
 
-## Integrar la entrega
 
-1. Integren primero el PR de `tocas/backend` a `main`.
-2. En `alvitrez/frontend`, ejecuten `git fetch origin` y `git merge origin/main`.
-3. Arranquen ambos proyectos. Comprueben que un visitante recibe 401 al consultar estudiantes, que una cuenta se puede registrar e iniciar sesión, y que un usuario autenticado puede listar, registrar, editar y eliminar. Recarguen la pantalla para comprobar que se conserva la sesión y que los cambios se leen de MySQL.
-4. Integren el PR de `alvitrez/frontend` a `main` conservando los commits individuales. La evaluación exige un mínimo de 10 commits.
+## Verificación de entrega
 
-El contrato de la API, la validación y el flujo de prueba están en [la guía de Frontend](Frontend/README.md).
+Con MySQL y el backend en ejecución, y tras instalar las dependencias de Frontend con `npm ci`, ejecuta desde la raíz:
+
+```powershell
+.\verificar-entrega.ps1
+```
+
+El script verifica JWT y CRUD contra la API real, ejecuta las pruebas de React y genera la compilación de producción. Usa la base local de desarrollo. La prueba de API crea una cuenta de prueba y elimina el estudiante que registra.
+
+[Informe de sustentación con evidencias](Sustentacion-Evaluacion-Final-UNCP.pdf)
