@@ -9,14 +9,25 @@ Evaluación final de Desarrollo de Aplicaciones Web, IX semestre.
 
 ## Ejecutar Backend
 
-Requiere JDK 21, Maven y Docker Compose. Desde la raíz:
+Requiere JDK 21 y Docker Compose. El Maven Wrapper descarga la versión de Maven del proyecto. Desde la raíz:
 
 ```powershell
 docker compose up -d --wait mysql
-mvn -f Backend/pom.xml spring-boot:run
+Set-Location Backend
+.\mvnw.cmd spring-boot:run
 ```
 
 API en `http://localhost:8080`, MySQL en `127.0.0.1:3307`. El volumen `datos_mysql` conserva los datos. Puedes usar un MySQL existente creando la base `registro_estudiantes` y configurando `DB_URL`, `DB_USER` y `MYSQL_PASSWORD`. Para el entorno local, el backend genera una clave JWT nueva al arrancar si no defines `JWT_SECRET`. Para conservar sesiones entre reinicios, usa una clave aleatoria de 32 bytes o más codificada en Base64.
+
+En macOS o Linux, desde `Backend/`, usa `./mvnw spring-boot:run`.
+
+Con el servidor en ejecución, abre otra terminal desde la raíz y ejecuta la prueba con Node.js 22 o superior:
+
+```powershell
+node Backend/verificar-api.mjs
+```
+
+La prueba crea una cuenta temporal en la base de desarrollo, registra un estudiante y lo elimina al finalizar. Puedes usar `API_URL` para probar otro puerto.
 
 ## Ejecutar Frontend
 
