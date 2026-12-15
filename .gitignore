@@ -1,6 +1,6 @@
-/backend/target/
-/frontend/node_modules/
-/frontend/dist/
+/Backend/target/
+/Frontend/node_modules/
+/Frontend/dist/
 .env
 .env.local
 *.log
