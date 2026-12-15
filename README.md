@@ -19,6 +19,16 @@ Set-Location Backend
 
 API en `http://localhost:8080`, MySQL en `127.0.0.1:3307`. El volumen `datos_mysql` conserva los datos. Puedes usar un MySQL existente creando la base `registro_estudiantes` y configurando `DB_URL`, `DB_USER` y `MYSQL_PASSWORD`. Para el entorno local, el backend genera una clave JWT nueva al arrancar si no defines `JWT_SECRET`. Para conservar sesiones entre reinicios, usa una clave aleatoria de 32 bytes o más codificada en Base64.
 
+### Crear la base y las tablas manualmente
+
+Si ya tienes MySQL 8.4, abre el cliente `mysql -u root -p` desde la raíz del repositorio y ejecuta:
+
+```sql
+SOURCE Backend/base-de-datos.sql;
+```
+
+El [script SQL](Backend/base-de-datos.sql) crea la base `registro_estudiantes` y las tablas `estudiantes` y `usuarios`. Puedes ejecutarlo de nuevo sin borrar datos. Si usas esta instalación, configura `DB_URL` con el puerto de tu servidor y `DB_USER` y `MYSQL_PASSWORD` con una cuenta que tenga permisos sobre la base.
+
 ## Ejecutar Frontend
 
 Requiere Node.js y npm. El proyecto React + Vite está implementado en `Frontend/` (rama `alvitrez/frontend`) con registro e inicio de sesión JWT, persistencia de sesión en `localStorage`, CRUD completo de estudiantes con confirmación de eliminación, validaciones y diseño responsive. Abre otra terminal desde la raíz:
