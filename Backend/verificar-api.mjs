@@ -58,7 +58,16 @@ const invalid = await request('POST', '/students', 400, {
   token,
   body: { ...student, dni: '123' },
 });
-assert.ok(invalid.campos.dni);
+assert.equal(invalid.campos.dni, 'El DNI debe tener 8 dígitos.');
+const invalidEmail = await request('POST', '/students', 400, {
+  token,
+  body: { ...student, correo: 'no-es-un-correo' },
+});
+assert.equal(invalidEmail.campos.correo, 'Ingresa un correo electrónico válido.');
+const invalidAccount = await request('POST', '/register', 400, {
+  body: { usuario: credentials.usuario, clave: 'corta' },
+});
+assert.equal(invalidAccount.campos.clave, 'La contraseña debe tener entre 8 y 72 caracteres.');
 
 const created = await request('POST', '/students', 201, { token, body: student });
 const path = `/students/${created.id}`;
