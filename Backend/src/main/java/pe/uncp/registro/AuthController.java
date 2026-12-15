@@ -66,7 +66,9 @@ public class AuthController {
     }
 
     public record Credenciales(
-        @NotBlank @Pattern(regexp = "[a-zA-Z0-9._@+-]{3,120}") String usuario,
-        @NotBlank @Size(min = 8, max = 72) String clave
+        @NotBlank(message = "Ingresa el usuario.")
+        @Pattern(regexp = "[a-zA-Z0-9._@+-]{3,120}", message = "Usa entre 3 y 120 caracteres permitidos en el usuario.") String usuario,
+        @NotBlank(message = "Ingresa la contraseña.")
+        @Size(min = 8, max = 72, message = "La contraseña debe tener entre {min} y {max} caracteres.") String clave
     ) {}
 }
