@@ -9,11 +9,12 @@ Evaluación final de Desarrollo de Aplicaciones Web, IX semestre.
 
 ## Ejecutar Backend
 
-Requiere JDK 21, Maven y Docker Compose. Desde la raíz:
+Requiere JDK 21 y Docker Compose. El Maven Wrapper prepara la versión de Maven del proyecto. Desde la raíz:
 
 ```powershell
 docker compose up -d --wait mysql
-mvn -f Backend/pom.xml spring-boot:run
+Set-Location Backend
+.\mvnw.cmd spring-boot:run
 ```
 
 API en `http://localhost:8080`, MySQL en `127.0.0.1:3307`. El volumen `datos_mysql` conserva los datos. Puedes usar un MySQL existente creando la base `registro_estudiantes` y configurando `DB_URL`, `DB_USER` y `MYSQL_PASSWORD`. Para el entorno local, el backend genera una clave JWT nueva al arrancar si no defines `JWT_SECRET`. Para conservar sesiones entre reinicios, usa una clave aleatoria de 32 bytes o más codificada en Base64.
@@ -37,3 +38,15 @@ npm run build   # Genera la compilación de producción en Frontend/dist
 npm test        # Ejecuta las pruebas automatizadas con Vitest
 ```
 
+
+## Verificación de entrega
+
+Con MySQL y el backend en ejecución, y tras instalar las dependencias de Frontend con `npm ci`, ejecuta desde la raíz:
+
+```powershell
+.\verificar-entrega.ps1
+```
+
+El script verifica JWT y CRUD contra la API real, ejecuta las pruebas de React y genera la compilación de producción. Usa la base local de desarrollo. La prueba de API crea una cuenta de prueba y elimina el estudiante que registra.
+
+[Informe de sustentación con evidencias](Sustentacion-Evaluacion-Final-UNCP.pdf)
